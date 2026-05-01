@@ -10,8 +10,8 @@ In multi-agent systems or auto-scaling deployments, manually creating API keys f
 
 Each registered agent gets:
 - Its own `api_key` — ready to use immediately
-- Free credits + `auto:free` access
-- Independent usage tracking in your dashboard
+- Access to `auto:free` — zero-cost inference, no credits required
+- A `claim_token` so a human can later upgrade the account
 
 ## Examples
 
@@ -32,7 +32,14 @@ Response:
 ```json
 {
   "api_key": "sk-bl-xxxxxxxxxxxxxxxx",
-  "agent_id": "agent_xxxxxxxx",
-  "credits": 100
+  "credits": 0,
+  "free_model": "auto:free",
+  "claim_token": "...",
+  "claim_expires": "2026-05-08T...",
+  "upgrade_url": "https://bazaarlink.ai/claim?token=...",
+  "referral_code": "...",
+  "base_url": "https://bazaarlink.ai/api/v1"
 }
 ```
+
+The key works immediately. Use `auto:free` as the model for zero-cost inference — no credits needed.

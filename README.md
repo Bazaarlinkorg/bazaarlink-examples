@@ -47,8 +47,8 @@ reg = requests.post(
     json={"name": "my-agent-v1"},
 ).json()
 
-api_key = reg["api_key"]   # ready to use immediately
-agent_id = reg["agent_id"] # use for per-agent tracking
+api_key = reg["api_key"]      # ready to use immediately
+claim_url = reg["upgrade_url"] # share with human owner to upgrade
 ```
 
 ## Rate Limits

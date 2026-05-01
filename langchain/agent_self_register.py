@@ -20,8 +20,9 @@ def bootstrap_agent(name: str) -> ChatOpenAI:
     response.raise_for_status()
     data = response.json()
 
-    print(f"Registered agent: {data['agent_id']}")
-    print(f"API key: {data['api_key'][:12]}...")
+    print(f"Registered: {name}")
+    print(f"API key   : {data['api_key'][:12]}...")
+    print(f"Claim URL : {data['upgrade_url']}")
 
     return ChatOpenAI(
         model="auto:free",

@@ -18,7 +18,7 @@ def create_agent(name: str) -> OpenAI:
         "https://bazaarlink.ai/api/v1/agents/register",
         json={"name": name},
     ).json()
-    print(f"Registered {name}: {reg['agent_id']}")
+    print(f"Registered '{name}' — claim: {reg['upgrade_url']}")
     return OpenAI(
         base_url="https://bazaarlink.ai/api/v1",
         api_key=reg["api_key"],
@@ -31,7 +31,7 @@ agents = {
     "reviewer": create_agent("reviewer-agent"),
 }
 
-# Each agent has its own key and usage is tracked separately
+# Each agent has its own key — usage is tracked separately in the dashboard
 for role, client in agents.items():
     response = client.chat.completions.create(
         model="auto:free",

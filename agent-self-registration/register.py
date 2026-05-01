@@ -16,11 +16,11 @@ reg = requests.post(
     json={"name": "my-agent-v1"},
 ).json()
 
-print(f"Agent ID : {reg['agent_id']}")
-print(f"API key  : {reg['api_key'][:12]}...")
-print(f"Credits  : {reg['credits']}")
+print(f"API key     : {reg['api_key'][:12]}...")
+print(f"Free model  : {reg['free_model']}")
+print(f"Claim URL   : {reg['upgrade_url']}")
 
-# Step 2: use the key immediately
+# Step 2: use the key immediately with auto:free
 client = OpenAI(
     base_url="https://bazaarlink.ai/api/v1",
     api_key=reg["api_key"],
